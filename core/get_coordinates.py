@@ -14,7 +14,7 @@ def click_event(event, x, y, flags, params):
         print(f"Point recorded: [{x}, {y}]")
 
 # 1. Open the video file
-cap = cv2.VideoCapture('../data/CAM 1.mp4')
+cap = cv2.VideoCapture('../data/Store 2/billing_area.mp4')
 success, frame = cap.read()
 cap.release()
 

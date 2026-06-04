@@ -1,24 +1,22 @@
-@router.get("/anomalies")
-async def get_anomalies():
-    # A simple threshold-based anomaly detector
-    entries = sum(1 for e in event_database if e.event_type == "ENTRY")
-    exits = sum(1 for e in event_database if e.event_type == "EXIT")
-    current_occupancy = entries - exits
+from fastapi import APIRouter, HTTPException
+import os
+from api.routers.events import event_database
+from core.pos_engine import calculate_conversion_funnel
+
+router = APIRouter(tags=["Business Logic"])
+
+@router.get("/funnel")
+async def get_conversion_funnel():
+    pos_csv_path = os.path.join("data", "POS - sample transactionsb1e826f.csv")
     
-    anomalies = []
-    
-    # Rule 1: Fire Hazard / Overcrowding
-    if current_occupancy > 50:
-        anomalies.append({
-            "type": "OVERCROWDING_WARNING",
-            "description": f"Occupancy exceeded safe limit. Current: {current_occupancy}"
-        })
-        
-    # Rule 2: Impossible state (more exits than entries)
-    if current_occupancy < 0:
-        anomalies.append({
-            "type": "TRACKING_ERROR",
-            "description": "System registered more exits than entries. Tracker requires reset."
-        })
-        
-    return {"status": "ok", "anomalies_detected": len(anomalies), "alerts": anomalies}
+    if not os.path.exists(pos_csv_path):
+        raise HTTPException(
+            status_code=404, 
+            detail=f"POS dataset not found at {pos_csv_path}."
+        )
+
+    try:
+        metrics = calculate_conversion_funnel(pos_csv_path, event_database)
+        return metrics
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Internal Logic Error: {str(e)}")

@@ -1,9 +1,16 @@
+# Python caches
 __pycache__/
 *.pyc
-.env
+
 venv/
 env/
-data/
+.env
+
+*.pt
+
 *.mp4
 *.avi
 *.csv
+
+data/*
+!data/sample_events.jsonl
