@@ -8,7 +8,7 @@ This repository contains an end-to-end Store Intelligence System. It transforms 
 You can launch the API and start the vision pipeline in exactly 5 commands.
 
 **1. Clone the repository and enter the directory:**
-`git clone <your-repository-url>`
+`git clone [https://github.com/p-v-srinag/purplle-challenge]`
 `cd purplle-challenge`
 
 **2. Start the Intelligence API (Docker):**
