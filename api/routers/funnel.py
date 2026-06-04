@@ -5,8 +5,8 @@ from core.pos_engine import calculate_conversion_funnel
 
 router = APIRouter(tags=["Business Logic"])
 
-@router.get("/funnel")
-async def get_conversion_funnel():
+@router.get("/stores/{store_id}/funnel")
+async def get_conversion_funnel(store_id: str):
     pos_csv_path = os.path.join("data", "POS - sample transactionsb1e826f.csv")
     
     if not os.path.exists(pos_csv_path):
