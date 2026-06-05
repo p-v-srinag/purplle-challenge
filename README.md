@@ -41,7 +41,7 @@ You can launch the API and start the vision pipeline in exactly 5 commands.
 ## 🏗️ Architecture & AI Decisions
 Please see `DESIGN.md` for the system architecture and `CHOICES.md` for a breakdown of the engineering trade-offs and AI-assisted decisions made during development.
 
-## Snapshprts
+## Snapshorts
 <img width="937" height="311" alt="Screenshot 2026-06-04 221933" src="https://github.com/user-attachments/assets/9e30d0e0-08c1-482d-b9c9-6a89f4cf9601" />
 <img width="1842" height="862" alt="Screenshot 2026-06-04 222016" src="https://github.com/user-attachments/assets/ccd2b558-4e56-47e2-a873-636dd41f1739" />
 <img width="1790" height="897" alt="Screenshot 2026-06-04 222052" src="https://github.com/user-attachments/assets/286dc8e8-9699-4db0-acd3-ba05623be25c" />
