@@ -5,23 +5,25 @@ This repository contains an end-to-end Store Intelligence System. It transforms 
 
 ## 🚀 Quick Start (Acceptance Gate)
 
-You can launch the API and start the vision pipeline in exactly 5 commands.
+You can launch the API and start the vision pipeline by following these exact steps:
 
 **1. Clone the repository and enter the directory:**
-`git clone [https://github.com/p-v-srinag/purplle-challenge]`
+`git clone https://github.com/p-v-srinag/purplle-challenge.git`
 `cd purplle-challenge`
 
-**2. Start the Intelligence API (Docker):**
+**2. Add the Dataset Files (Crucial Step):**
+Before starting the system, place the required `pos_data.csv` and the raw CCTV `.mp4` video clips directly into the `data/` folder. *(Note: These were excluded from the repository via .gitignore to meet GitHub file size constraints).*
+
+**3. Start the Intelligence API (Docker):**
 `docker-compose up --build -d`
 *The API is now running at `http://localhost:8000`. You can view the interactive Swagger documentation at `http://localhost:8000/docs`.*
 
-**3. Set up the local environment for the Vision Pipeline:**
+**4. Set up the local environment for the Vision Pipeline:**
 `python -m venv venv`
 `source venv/bin/activate` *(On Windows use: `venv\Scripts\activate`)*
 `pip install -r requirements.txt`
 
-**4. Run the Vision Pipeline:**
-*(Note: Ensure your `data/` folder contains the required `.mp4` CCTV clips and `pos_data.csv` before running).*
+**5. Run the Vision Pipeline:**
 `python core/vision_pipeline.py`
 
 ## 🧠 How It Works
